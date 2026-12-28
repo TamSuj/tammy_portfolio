@@ -20,7 +20,7 @@ const timelineData: Timeline[] = [
   {
     company: "LinkedIn | Current",
     title: "Software Engineer",
-    content: "Creating economic opportunity for every member of the global workforce 🛠️",
+    content: "LinkedIn Ads - Turning organic post into an ad to reach the right people faster 📢",
     logo: linkedinLogo
   },
   {
