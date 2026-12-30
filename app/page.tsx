@@ -4,9 +4,9 @@
   import { motion } from "framer-motion";
   import Image from "next/image";
   import { BubbleBadges } from "@/components/ui/bubble-badges";
+  import { HoverReel, type ReelProject } from "@/components/ui/hover-reel";
   import AnimatedCardStack from "@/components/ui/animate-card-animation";
   import Timeline from "@/components/ui/timeline";
-  import SocialsContact from "@/components/ui/socials-contact";
   import { ExpandableSkillTags } from "@/components/ui/expandable-skill-tags";
   import { ImageTrail } from "@/components/ui/image-trail";
   import { ZoomParallax } from "@/components/ui/zoom-parallax";
@@ -26,10 +26,35 @@
   import museum from "./assets/museum.jpg";
   import sunset from "./assets/sunset.jpeg";
   import darksky from "./assets/darksky.jpeg";
+  import studygram from "./assets/studygram.png";
+  import journeyai from "./assets/journeyai.png";
+  import smilesforspeech from "./assets/smilesforspeech.png";
   import AboutMe from "@/components/ui/about-me";
+
+  const projects: ReelProject[] = [
+    {
+      title: "Studygram",
+      label: "Online community for students to share study resources, tips, and connect",
+      href: "https://github.com/TamSuj/Studygram",
+      image: studygram.src,
+    },
+    {
+      title: "JourneyAI",
+      label: "AI-powered travel planner with map-based itineraries",
+      href: "https://github.com/TamSuj/JourneyAI",
+      image: journeyai.src,
+    },
+    {
+      title: "Smiles for Speech",
+      label: "Autism detection tool for Ghana",
+      href: "https://devpost.com/software/smiles-for-speech-early-autism-detection-tool",
+      image: smilesforspeech.src,
+    },
+  ];
 
   export default function Home() {
     const pageRef = useRef<HTMLDivElement>(null);
+    const heroTrailRef = useRef<HTMLDivElement>(null);
 
     const trailImages = [
       "https://images.unsplash.com/photo-1626060490950-fabf0d72ca8a?q=80&w=2204&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
@@ -48,10 +73,14 @@
     ];
 
     return (
-      <div ref={pageRef} className="min-h-screen bg-[#f4f4f4] flex flex-col items-center px-4 relative">
-        {/* Image Trail Background - Full Viewport */}
-        <div className="fixed inset-0 w-full h-screen pointer-events-none z-0">
-          <ImageTrail containerRef={pageRef}>
+      <div ref={pageRef} className="min-h-screen bg-[#f4f4f4] flex flex-col items-center relative">
+        {/* Image Trail Background - scoped to the hero's screen only, so it scrolls
+            away with the hero instead of following the cursor across the whole page */}
+        <div
+          ref={heroTrailRef}
+          className="absolute top-0 left-0 w-full h-screen overflow-hidden pointer-events-none z-0"
+        >
+          <ImageTrail containerRef={heroTrailRef}>
             {trailImages.map((url, index) => {
               const imageSrc = typeof url === 'string' ? url : url.src;
               return (
@@ -70,7 +99,7 @@
           </ImageTrail>
         </div>
         {/* Hero Section - Full Viewport Height */}
-        <main className="w-full max-w-5xl h-screen flex flex-col justify-center items-center relative z-10">
+        <main className="w-full max-w-5xl h-screen flex flex-col justify-center items-center relative z-10 px-4">
           {/* Hover pill - top of landing page, does not affect centering */}
           <p className="hidden lg:inline-flex items-center justify-center px-6 py-2 text-base rounded-full border border-neutral-300 bg-white shadow-sm absolute top-6 left-1/2 -translate-x-1/2">
             <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-pink-500 bg-clip-text text-transparent">
@@ -168,15 +197,15 @@
         </main>
 
         {/* Experience Section */}
-        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl py-16 relative z-10">
+        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl py-16 relative z-10 px-4">
           Experience
         </h1>
-        <section className="w-full max-w-5xl relative z-10">
+        <section className="w-full max-w-5xl relative z-10 px-4">
           <Timeline />
         </section>
 
         {/* Skills Badges Section */}
-        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl py-16 relative z-10">
+        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl py-16 relative z-10 px-4">
           Skills
         </h1>
         <section className="w-full max-w-7xl px-4 pb-12 relative z-10">
@@ -186,7 +215,7 @@
               className="lg:col-span-2"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: false, amount: 0.3 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <h3 className="mb-4 text-lg font-semibold text-neutral-900 text-center">
@@ -200,7 +229,7 @@
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
                 <ExpandableSkillTags
@@ -225,7 +254,7 @@
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
               >
                 <ExpandableSkillTags
@@ -257,7 +286,7 @@
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.5, delay: 0.35 }}
               >
                 <ExpandableSkillTags
@@ -278,15 +307,20 @@
         </section>
 
         {/* Projects Section */}
-        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 relative z-10">
+        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 py-16 relative z-10 px-4">
           Projects
         </h1>
-        <section className="w-full max-w-5xl pb-12 relative z-10">
-          <AnimatedCardStack />
+        <section className="w-full max-w-5xl pb-12 relative z-10 px-4">
+          <div className="hidden md:block">
+            <HoverReel projects={projects} theme="paper" />
+          </div>
+          <div className="md:hidden">
+            <AnimatedCardStack />
+          </div>
         </section>
-        
+
         {/* About me Section */}
-        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 relative z-10">
+        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 relative z-10 px-4">
           About Me
         </h1>
         <section className="w-full max-w-5xl pb-12 relative z-10">
@@ -294,10 +328,10 @@
         </section>
 
         {/* Hobbies Section */}
-        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 relative z-10">
+        <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight sm:text-5xl pt-16 relative z-10 px-4">
           Photography
         </h1>
-        <section className="w-full relative z-10">
+        <section className="w-full pb-16 relative z-10">
           <ZoomParallax
             images={[
               {
@@ -333,13 +367,6 @@
           />
         </section>
 
-        {/* Contact Section */}
-        <section className="w-full max-w-5xl pb-15 relative z-10">
-          <h1 className="text-neutral-900 text-center text-4xl font-bold tracking-tight py-16 sm:text-5xl">
-            Contact
-          </h1>
-          <SocialsContact />
-        </section>
       </div>
     );
   }

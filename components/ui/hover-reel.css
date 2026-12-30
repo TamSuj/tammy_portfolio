@@ -1,0 +1,124 @@
+.hr {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+.hr--paper {
+  --hr-fg: #171717;
+  --hr-fg-muted: rgba(23, 23, 23, 0.55);
+  --hr-line: rgba(23, 23, 23, 0.14);
+  --hr-accent: #171717;
+}
+
+.hr--night {
+  --hr-fg: #ffffff;
+  --hr-fg-muted: rgba(255, 255, 255, 0.5);
+  --hr-line: rgba(255, 255, 255, 0.14);
+  --hr-accent: #ffffff;
+}
+
+/* Row list */
+
+.hr__list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hr-line);
+}
+
+.hr__row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0.25rem;
+  border-bottom: 1px solid var(--hr-line);
+  text-decoration: none;
+  color: var(--hr-fg);
+  outline-offset: 4px;
+}
+
+.hr__title {
+  font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.hr__label {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--hr-fg-muted);
+  white-space: nowrap;
+}
+
+.hr__row[data-active] .hr__title {
+  color: var(--hr-accent);
+}
+
+.hr__row[data-active] .hr__label {
+  color: var(--hr-fg);
+}
+
+/* Per-row thumbnail: kept in the DOM for layout/semantics, never shown.
+   The floating .hr__thumb below is the only preview surface (desktop only;
+   the caller renders a different component on touch). */
+.hr__inline {
+  display: none;
+}
+
+/* Floating preview frame (desktop: cursor-chasing via JS-set translate) */
+
+.hr__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(280px, 34vw, 440px);
+  /* Matches the real screenshots (1016x344) so the full image shows, uncropped. */
+  aspect-ratio: 1016 / 344;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  will-change: translate;
+  z-index: 5;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  background: var(--hr-line);
+}
+
+.hr__thumb[data-open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hr__strip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: translate;
+}
+
+.hr__shot {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.hr__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-motion="reduced"] .hr__thumb,
+[data-motion="reduced"] .hr__strip {
+  transition: none;
+}

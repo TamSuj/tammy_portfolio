@@ -1,6 +1,7 @@
 "use client";
 import { TimelineContent } from "@/components/ui/timeline-animation";
 import { Badge } from "@/components/ui/badge";
+import SocialsContact from "@/components/ui/socials-contact";
 import { useRef } from "react";
 
 export default function AboutMe() {
@@ -114,6 +115,27 @@ export default function AboutMe() {
                   </TimelineContent>
                 ))}
               </div>
+            </div>
+
+            <div className="mt-10">
+              <TimelineContent
+                as="p"
+                animationNum={8}
+                timelineRef={heroRef}
+                customVariants={textVariants}
+                className="mb-4 text-sm font-medium uppercase tracking-wide text-neutral-500"
+              >
+                Connect with me —
+              </TimelineContent>
+              <TimelineContent
+                as="div"
+                animationNum={9}
+                timelineRef={heroRef}
+                customVariants={textVariants}
+                className="flex justify-start"
+              >
+                <SocialsContact />
+              </TimelineContent>
             </div>
           </div>
         </div>
